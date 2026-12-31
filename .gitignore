@@ -1,0 +1,9 @@
+# Obsidian, Resilio Sync and system files
+.obsidian/
+.sync/
+.directory
+.DS_Store
+Thumbs.db
+
+# The Unreal level is Epic's content, don't upload it here
+*.fbx
