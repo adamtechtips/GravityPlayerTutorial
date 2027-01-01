@@ -14,19 +14,20 @@ Coming from Unreal? Same here, so there are Unreal comparisons along the way.
 1. [First Setup](01-first-setup.md): project settings, input map, folder structure & naming
 2. [Level Setup](02-level-setup.md): import a test level, give it collision, simulate a physics box
 3. [Player Setup](03-player-setup.md): the player capsule and the third person camera
+4. [Camera](04-camera.md): look around with the mouse or a gamepad
+5. [Gravity](05-gravity.md): walk on floors, walls and planets
 
 ## What you have at the end
 
-A test level with a player capsule standing in it, seen from a third person camera.
+A player capsule with a third person camera, that can walk on floors, walls and all the way around a planet.
 
-![The player capsule in the test level](images/03-player-setup/result.png)
+![The player walking on the planet](images/05-gravity/result.png)
 
 ## Not covered yet
 
-- [ ] Movement script
-- [ ] Camera look script (mouse & gamepad)
 - [ ] Jumping
-- [ ] Relative / custom gravity
+- [ ] Turning smoothly when the gravity changes
+- [ ] Moving between 2 planets with overlapping gravity
 
 ## Versions
 

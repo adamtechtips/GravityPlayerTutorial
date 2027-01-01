@@ -4,7 +4,7 @@
 **Engine:** Godot 4.6 (Forward Plus), tested in 4.8  
 **Project name in Godot:** `GravityPlayer`
 
-[← Part 2: Level Setup](02-level-setup.md) | [Back to the start](README.md)
+[← Part 2: Level Setup](02-level-setup.md) | [Part 4: Camera →](04-camera.md)
 
 ---
 
@@ -92,4 +92,4 @@ Panning and tilt are separate because we want to base our movement on the pannin
 
 Press **F8** to stop. The player can't move yet. And now we should be ready to script the player controller!
 
-[← Part 2: Level Setup](02-level-setup.md) | [Back to the start](README.md)
+[← Part 2: Level Setup](02-level-setup.md) | [Part 4: Camera →](04-camera.md)
