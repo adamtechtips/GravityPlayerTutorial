@@ -143,6 +143,8 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 	# Walk where axis 2 is pointing
 	var input := Input.get_vector("MoveLeft", "MoveRight", "MoveForward", "MoveBackward")
 	var walk := cam_left_right.global_basis * Vector3(input.x, 0, input.y) * walk_speed
+	# Keep it flat on the ground, so we don't fly off small planets
+	walk = walk.slide(up)
 	# Split our speed in two: falling belongs to the gravity, walking belongs to us
 	var falling := state.linear_velocity.project(up)
 	var walking := state.linear_velocity - falling
@@ -153,7 +155,7 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 
 This is the finished gravity script.
 
-**What it does:** we use axis 2 for the direction, just like Get Forward Vector and Get Right Vector from `CamPivot_LR` in Unreal. Axis 3 isn't used, so looking up or down doesn't slow you down.
+**What it does:** we use axis 2 for the direction, just like Get Forward Vector and Get Right Vector from `CamPivot_LR` in Unreal. Axis 3 isn't used, so looking up or down doesn't slow you down. `slide(up)` removes the part of the walk that points into the sky or into the ground.
 
 ### Test it
 
@@ -161,7 +163,13 @@ This is the finished gravity script.
 - [ ] Walk with **WASD** and turn the mouse. **W** always goes where the camera looks
 - [ ] Press **G**, then hold **W** for a moment. You walk up the wall, and the camera moves back to its normal distance:
 
-  <img src="images/05-gravity/wall-walking.png" width="600" alt="Walking on the wall, with the camera at its normal distance">
+  ![Pressing G, then walking up and along the wall](images/05-gravity/wall-walking.gif)
+
+  This is the same walk, seen from the side. You can see the player really stands on the wall:
+
+  ![The same walk, seen from the side](images/05-gravity/wall-from-the-side.gif)
+
+  (The **W** and **G** in the corner only show which key is pressed. They're not in your game.)
 
 - [ ] Careful near the edges: if you walk off, you'll keep falling. Press **F8** and start again
 
@@ -171,6 +179,10 @@ This is the finished gravity script.
 
 ### Create the scene
 
+The clicks for all the nodes, in order. The steps are written out below:
+
+![Adding all the planet nodes](images/05-gravity/clicks-planet-nodes.gif)
+
 - [ ] In the FileSystem panel, right click `game` → **Create New** → **Folder...**, and name it `planet`
 - [ ] At the top left, press **Scene** → **New Scene**
 - [ ] In the Scene panel, press **Other Node**. Type `StaticBody3D` in the search, and press **Create**
@@ -179,12 +191,15 @@ This is the finished gravity script.
 
 - [ ] Press **F2** and rename it to `planet_gravity`
 
-Now add its children. **Ctrl+A** always adds a child to the node you have selected, so click the right parent first:
+Now add its children. **Ctrl+A** always adds a child to the node you have selected, so click the right parent first.
 
-- [ ] Click `planet_gravity`, press **Ctrl+A**, and add a `MeshInstance3D`. This is what you see
+> [!TIP]
+> If the parent is already selected (grey), don't click it again, just press **Ctrl+A**. A second click starts renaming it. If that happens, press **Esc**.
+
+- [ ] `planet_gravity` is still selected, so press **Ctrl+A** and add a `MeshInstance3D`. This is what you see
 - [ ] Click `planet_gravity` again, press **Ctrl+A**, and add a `CollisionShape3D`. This is the ground you stand on
 - [ ] Click `planet_gravity` again, press **Ctrl+A**, and add an `Area3D`. Rename it to `GravityArea` with **F2**. This is the gravity field
-- [ ] Click `GravityArea`, press **Ctrl+A**, and add another `CollisionShape3D`. This is how far the gravity reaches
+- [ ] `GravityArea` is still selected, so press **Ctrl+A** and add another `CollisionShape3D`. This is how far the gravity reaches
 
   <img src="images/05-gravity/planet-nodes.png" width="286" alt="The planet nodes in the Scene panel">
 
@@ -195,6 +210,8 @@ It must look exactly like this, because the script finds these by name too. You 
   <img src="images/05-gravity/save-planet.png" width="600" alt="Saving planet_gravity.tscn in the planet folder">
 
 ### Set the gravity
+
+![Setting Space Override, Point and Point Center](images/05-gravity/clicks-gravity-settings.gif)
 
 - [ ] Click `GravityArea`. In the Inspector, open **Gravity**
 - [ ] Set **Space Override** to `Replace`. The other settings are hidden until you do this
@@ -267,6 +284,8 @@ func update_planet() -> void:
 
 On a plain ball you can't see that you're moving, so let's use the Godot icon for now:
 
+![Adding the material, dragging the icon and setting the scale](images/05-gravity/clicks-planet-pattern.gif)
+
 - [ ] Click `MeshInstance3D`. In the Inspector, open **Geometry**
 - [ ] Click `<empty>` next to **Material Override**, and choose **StandardMaterial3D**. A white ball appears there. Click the ball to open its settings
 - [ ] Open **Albedo**. Drag `icon.svg` from the FileSystem panel onto the `<empty>` next to **Texture**
@@ -287,6 +306,10 @@ On a plain ball you can't see that you're moving, so let's use the Godot icon fo
 - [ ] Rename the root to `level_planet_test` with **F2**
 - [ ] On the toolbar above the 3D view, click the **small arrow next to the sun & globe icons** (three dots in Godot 4.6), and press **Add Sun to Scene**. Open it again, and press **Add Environment to Scene**
 - [ ] Press **Ctrl+S**, and save it in the `game/planet` folder as `level_planet_test.tscn`
+- Now we put the planet and the player in it. These are the clicks for the next 4 steps:
+
+  ![Dragging the planet and the player into the level, and moving the player up](images/05-gravity/clicks-planet-level.gif)
+
 - [ ] From the FileSystem panel, drag `game/planet/planet_gravity.tscn` onto `level_planet_test` in the Scene panel. Leave its position at `(0, 0, 0)`
 - [ ] Drag `game/player/player_tpc_gravity.tscn` onto `level_planet_test` too
 - [ ] The player is now in the middle of the planet, so we have to move it out. Click `player_root`, open **Transform** in the Inspector, and set **Position Y** to `12`
@@ -300,7 +323,11 @@ On a plain ball you can't see that you're moving, so let's use the Godot icon fo
 
 - [ ] Press **F6**, and hold **W**. You should walk all the way around the planet
 
-  ![The player walking on the planet](images/05-gravity/result.png)
+  ![The player walking on the planet](images/05-gravity/planet-walking.gif)
+
+- [ ] Want a smaller planet? Click `planet_gravity`, set **Planet Radius** to `3`, and set the **Position Y** of `player_root` to `5`. This is a full lap, seen from outside:
+
+  ![A full lap around a small planet](images/05-gravity/planet-lap.gif)
 
 - [ ] Press **Esc**, then **F8** to stop
 
@@ -320,6 +347,7 @@ Don't press **G** here. It changes the normal gravity, and the planet replaces t
 | The player tips over | Axis Lock isn't on, see step 1 |
 | The planet doesn't show up in the editor | You're inside it. Click `MeshInstance3D` and press **F** over the 3D view |
 | The player falls past the planet | **Space Override** isn't `Replace`, or the player starts outside of the gravity range |
+| The player flies off a small planet | Check that the line `walk = walk.slide(up)` is in the script. If it is, the planet is too small for your **Walk Speed**, so make the planet bigger or walk slower |
 | The player leans a little on the planet | **Point Center** isn't `(0, 0, 0)` |
 
 ## Not covered yet

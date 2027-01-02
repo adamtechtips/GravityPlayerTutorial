@@ -21,7 +21,7 @@ Coming from Unreal? Same here, so there are Unreal comparisons along the way.
 
 A player capsule with a third person camera, that can walk on floors, walls and all the way around a planet.
 
-![The player walking on the planet](images/05-gravity/result.png)
+![The player walking all the way around a small planet](images/05-gravity/planet-lap.gif)
 
 ## Not covered yet
 
