@@ -88,6 +88,12 @@ If one is missing: click its parent, press **Ctrl+A**, search the type, press **
 
 ## Step 2: Add the camera script
 
+All the clicks of this step, in order (yellow circle = click, yellow label = key). The same steps are written out below it:
+
+![Attaching and pasting the camera script](images/04-camera/clicks-attach-script.gif)
+
+Before the **Ctrl+V** in the GIF, copy the script below.
+
 - [ ] Right click `CamPivotManager` (not `player_root`) → **Attach Script...**
 
   <img src="images/04-camera/attach-script-menu.png" width="483" alt="Attach Script in the right click menu of CamPivotManager">
@@ -172,7 +178,7 @@ This is the finished camera script. We don't have to change it again, also not i
 - [ ] In the FileSystem panel, double click `game/player/levels/level_player_test.tscn`, then press **F6** to run it
 - [ ] Move the mouse. The camera should turn around the player, and stop before it goes over the top
 
-  <img src="images/04-camera/result.png" width="600" alt="The camera turned around the player">
+  ![The camera turning around the player, then up and down](images/04-camera/look-around.gif)
 
 - [ ] Press **Esc** to get the mouse back, then **F8** to stop
 

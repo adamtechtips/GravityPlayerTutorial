@@ -15,6 +15,10 @@ In this part we'll set up a level, so at least we have some ground where our pla
 - [ ] (Optional) If you have Unreal and are experienced in it: open a ThirdPerson template, select all of the meshes in the ThirdPerson level and export them into fbx. Name the fbx `ThirdPersonMap_Meshes.fbx`
 - [ ] If you don't have Unreal, grab `ThirdPersonMap_Meshes.fbx` from [this Google Drive folder](https://drive.google.com/drive/folders/1-b95_mdXPWnW5blkIouohCS6_dqL5pdb?usp=sharing)
 - [ ] Create the folders `player/levels` inside `game`, and put the fbx into `gravity-player/game/player/levels/`. Then click back on the Godot window: it only imports new files once its window is active again
+- These are the clicks for the next 4 steps:
+
+  ![Creating the level, dragging in the fbx, and adding the sun and environment](images/02-level-setup/clicks-import-level.gif)
+
 - [ ] Create a new scene using Node3D (**3D Scene**), and save it as `res://game/player/levels/level_player_test.tscn`
 - [ ] Drag `ThirdPersonMap_Meshes.fbx` onto the root node in the Scene panel, and make sure its position is 0,0,0
 - [ ] The view may now be stuck inside a wall. Keep `ThirdPersonMap_Meshes` selected, hover the mouse over the 3D view and press **F** to see the whole level. Scroll to zoom, hold the right mouse button + WASD to fly around (same as Unreal)
@@ -27,6 +31,8 @@ You should now have a `DirectionalLight3D` and a `WorldEnvironment` in the scene
 ---
 
 ## Make the level have collision, so our player can run around in it
+
+![Selecting all the meshes and creating their collision](images/02-level-setup/clicks-collision.gif)
 
 - [ ] In `level_player_test.tscn`, right click the `ThirdPersonMap_Meshes` node, then check **Editable Children**
 - [ ] Select all of the meshes (click the first one, then Shift + click the last one. Don't include the `AnimationPlayer`)
@@ -55,6 +61,8 @@ Now let's make sure it works, by changing one of the 2 blue boxes into a simulat
 
 ### Copy the box out of the fbx
 
+![Copying the blue box, then deleting the original's body and hiding it](images/02-level-setup/clicks-copy-box.gif)
+
 - [ ] Click the blue box `SM_ChamferCube3` and press Ctrl+C. Then click the main parent `Node3D` node and press Ctrl+V
 
   <img src="images/02-level-setup/copy-mesh-to-root.png" width="312" alt="SM_ChamferCube3 copied under the root node">
@@ -67,6 +75,8 @@ Now let's make sure it works, by changing one of the 2 blue boxes into a simulat
 - [ ] Collapse `ThirdPersonMap_Meshes` with the small arrow next to it. The list is a lot shorter now, and the only `SM_ChamferCube3` you see is our copy
 
 ### Turn the copy into a RigidBody3D
+
+![All the steps to turn the copy into a RigidBody3D](images/02-level-setup/clicks-rigidbody.gif)
 
 - [ ] 1. In our copy, drag the `StaticBody3D` out onto the root node, so it's no longer under `SM_ChamferCube3`
 - [ ] 2. Right click that `StaticBody3D` → **Change Type...**, and change it into `RigidBody3D`
@@ -102,9 +112,9 @@ The box already sits on the floor, and the level doesn't have a camera yet. So w
 - [ ] Add a temporary `Camera3D` to the root node, with Position `(5.5, 2, 18)` and Rotation `(0, 180, 0)`
 - [ ] Save, then run the current scene (F6). The blue box should fall and land on the floor. The game runs inside the editor, in the **Game** tab
 
-  ![The blue box falling](images/02-level-setup/result-box-falling.png)
+  ![The blue box falling](images/02-level-setup/box-falling.gif)
 
-  (The ground in this screenshot is darker, that's from the optional step below.)
+  (The ground in this GIF is darker, that's from the optional step below.)
 
 - [ ] Press **F8** to stop the game
 - [ ] **Delete the temporary `Camera3D`** and save. Our player will bring its own camera in part 3

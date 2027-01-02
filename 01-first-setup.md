@@ -8,11 +8,19 @@
 
 ---
 
+> [!NOTE]
+> The GIFs in this tutorial show where to click. A yellow circle is a click, and a yellow label is a key, a right click, a drag or a scroll. They play on their own, so follow the written steps at your own pace.
+
 ## Project Setup
 
 - [ ] Create a Godot project called **GravityPlayer** in a folder named `gravity-player`, with the **Forward+** renderer and Version Control Metadata set to **Git**. When you type the project name, Godot fills in the folder name `gravity-player` for you. Use **Browse** if you want it somewhere else, then press **Create**
 - [ ] Turn on TAA anti-aliasing: `Project` → `Project Settings...` → **Rendering → Anti Aliasing** → check **Use TAA**
+
+  ![Turning on Use TAA](images/01-first-setup/clicks-use-taa.gif)
+
 - [ ] Create a `game` folder inside the project (right click `res://` in the **FileSystem** panel → **Create New** → **Folder...**), so it's `gravity-player/game` like in this screenshot (the `diary` folder is not needed)
+
+  ![Creating the game folder](images/01-first-setup/clicks-game-folder.gif)
 
   ![The game folder inside the project](images/01-first-setup/create-game-folder.png)
 
@@ -29,6 +37,10 @@ A new project in Godot 4.8 already comes with these, so just check them if you u
 - [ ] Open `Project` → `Project Settings...` → **Input Map** tab
 - [ ] For each action below: type the name in **Add New Action** and press **Add**. Then press the **+** on the right side of that action, press the key (or move the stick), and press **OK**
 - [ ] Most actions need both a key and a stick direction, so press the **+** again to add the second one
+
+  This is `MoveForward`, with **W** and the left stick. Do the same for the others:
+
+  ![Adding MoveForward with the W key and the left stick](images/01-first-setup/clicks-input-map.gif)
 
 > [!TIP]
 > No gamepad plugged in? After pressing **+**, type `Left Stick` or `Right Stick` in **Filter Inputs** and pick the direction from the list. Or skip the gamepad for now, parts 2 and 3 don't use any input yet.

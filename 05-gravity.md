@@ -41,7 +41,7 @@ The other words are explained in [part 4](04-camera.md#words-youll-see-in-the-sc
 
   <img src="images/05-gravity/axis-lock.png" width="285" alt="Angular X, Y and Z turned on under Axis Lock">
 
-- [ ] Right click `player_root` → **Attach Script...**
+- [ ] Right click `player_root` → **Attach Script...**. These are the same clicks as [in part 4](04-camera.md#step-2-add-the-camera-script), only on another node
 
   <img src="images/05-gravity/attach-script-menu.png" width="422" alt="Attach Script in the right click menu of player_root">
 
